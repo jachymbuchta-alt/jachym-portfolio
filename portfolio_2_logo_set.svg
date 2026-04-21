@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Helvetica, Arial, sans-serif">
+  <!-- Background -->
+  <rect width="1200" height="900" fill="#faf7f2"/>
+
+  <!-- Title -->
+  <text x="60" y="70" font-size="36" font-weight="700" fill="#1f1b16">Logo portfolio — 3 značky</text>
+  <text x="60" y="100" font-size="16" fill="#6b5f52">Ukázka stylistické šíře: kavárna, fitness studio, tech startup</text>
+  <line x1="60" y1="120" x2="1140" y2="120" stroke="#e8ded1" stroke-width="1"/>
+
+  <!-- ============== -->
+  <!-- LOGO 1 — Palírna Kavárna (coffee brand, warm/classic) -->
+  <!-- ============== -->
+  <g transform="translate(60, 170)">
+    <text x="0" y="0" font-size="12" letter-spacing="2" fill="#6b5f52">01 · KAVÁRNA / BRAND</text>
+
+    <!-- Full logo -->
+    <g transform="translate(0, 40)">
+      <!-- icon: coffee bean circle -->
+      <circle cx="50" cy="50" r="46" fill="#8b4513"/>
+      <path d="M 50 10 Q 66 50 50 90 Q 34 50 50 10 Z" fill="#5a2d0c"/>
+      <!-- wordmark -->
+      <text x="115" y="45" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#1f1b16">Palírna</text>
+      <text x="115" y="78" font-family="Georgia, serif" font-size="22" fill="#8b4513" font-style="italic">Kavárna</text>
+    </g>
+
+    <!-- Horizontal compact -->
+    <g transform="translate(0, 170)">
+      <circle cx="20" cy="20" r="18" fill="#8b4513"/>
+      <path d="M 20 5 Q 27 20 20 35 Q 13 20 20 5 Z" fill="#5a2d0c"/>
+      <text x="50" y="28" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1f1b16">PALÍRNA</text>
+    </g>
+
+    <!-- Icon mark only -->
+    <g transform="translate(0, 230)">
+      <circle cx="30" cy="30" r="28" fill="#8b4513"/>
+      <path d="M 30 7 Q 41 30 30 53 Q 19 30 30 7 Z" fill="#5a2d0c"/>
+    </g>
+
+    <!-- Color palette -->
+    <g transform="translate(0, 310)">
+      <text x="0" y="0" font-size="11" fill="#6b5f52">PALETA</text>
+      <rect x="0" y="10" width="40" height="40" fill="#8b4513"/>
+      <text x="0" y="68" font-size="10" fill="#6b5f52">#8B4513</text>
+      <rect x="50" y="10" width="40" height="40" fill="#5a2d0c"/>
+      <text x="50" y="68" font-size="10" fill="#6b5f52">#5A2D0C</text>
+      <rect x="100" y="10" width="40" height="40" fill="#faf7f2" stroke="#e8ded1"/>
+      <text x="100" y="68" font-size="10" fill="#6b5f52">#FAF7F2</text>
+      <rect x="150" y="10" width="40" height="40" fill="#1f1b16"/>
+      <text x="150" y="68" font-size="10" fill="#6b5f52">#1F1B16</text>
+    </g>
+  </g>
+
+  <!-- ============== -->
+  <!-- LOGO 2 — Flow Studio (yoga/fitness, modern/minimal) -->
+  <!-- ============== -->
+  <g transform="translate(450, 170)">
+    <text x="0" y="0" font-size="12" letter-spacing="2" fill="#6b5f52">02 · FITNESS / JÓGA</text>
+
+    <!-- Full logo -->
+    <g transform="translate(0, 40)">
+      <!-- icon: flowing circles -->
+      <circle cx="40" cy="50" r="22" fill="none" stroke="#2d5f4e" stroke-width="3"/>
+      <circle cx="70" cy="50" r="22" fill="none" stroke="#74b49b" stroke-width="3"/>
+      <!-- wordmark -->
+      <text x="115" y="45" font-size="34" font-weight="300" letter-spacing="4" fill="#1f1b16">FLOW</text>
+      <text x="115" y="75" font-size="14" font-weight="400" letter-spacing="6" fill="#2d5f4e">STUDIO · BRNO</text>
+    </g>
+
+    <!-- Horizontal compact -->
+    <g transform="translate(0, 170)">
+      <circle cx="14" cy="20" r="10" fill="none" stroke="#2d5f4e" stroke-width="2"/>
+      <circle cx="28" cy="20" r="10" fill="none" stroke="#74b49b" stroke-width="2"/>
+      <text x="50" y="26" font-size="20" font-weight="300" letter-spacing="3" fill="#1f1b16">FLOW</text>
+    </g>
+
+    <!-- Icon mark only -->
+    <g transform="translate(0, 230)">
+      <circle cx="24" cy="30" r="18" fill="none" stroke="#2d5f4e" stroke-width="3"/>
+      <circle cx="48" cy="30" r="18" fill="none" stroke="#74b49b" stroke-width="3"/>
+    </g>
+
+    <!-- Color palette -->
+    <g transform="translate(0, 310)">
+      <text x="0" y="0" font-size="11" fill="#6b5f52">PALETA</text>
+      <rect x="0" y="10" width="40" height="40" fill="#2d5f4e"/>
+      <text x="0" y="68" font-size="10" fill="#6b5f52">#2D5F4E</text>
+      <rect x="50" y="10" width="40" height="40" fill="#74b49b"/>
+      <text x="50" y="68" font-size="10" fill="#6b5f52">#74B49B</text>
+      <rect x="100" y="10" width="40" height="40" fill="#eef4f0" stroke="#e8ded1"/>
+      <text x="100" y="68" font-size="10" fill="#6b5f52">#EEF4F0</text>
+      <rect x="150" y="10" width="40" height="40" fill="#1f1b16"/>
+      <text x="150" y="68" font-size="10" fill="#6b5f52">#1F1B16</text>
+    </g>
+  </g>
+
+  <!-- ============== -->
+  <!-- LOGO 3 — Axon (tech startup, sharp/modern) -->
+  <!-- ============== -->
+  <g transform="translate(840, 170)">
+    <text x="0" y="0" font-size="12" letter-spacing="2" fill="#6b5f52">03 · TECH / STARTUP</text>
+
+    <!-- Full logo -->
+    <g transform="translate(0, 40)">
+      <!-- icon: geometric angular -->
+      <polygon points="20,80 50,15 80,80 60,80 50,55 40,80" fill="#0055ff"/>
+      <rect x="45" y="60" width="10" height="20" fill="#ff3b5c"/>
+      <!-- wordmark -->
+      <text x="115" y="55" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#0a0e27" letter-spacing="-1">axon</text>
+      <text x="115" y="80" font-size="12" letter-spacing="3" fill="#6b5f52">AI · AUTOMATION</text>
+    </g>
+
+    <!-- Horizontal compact -->
+    <g transform="translate(0, 170)">
+      <polygon points="5,35 20,5 35,35 27,35 20,22 13,35" fill="#0055ff"/>
+      <rect x="18" y="25" width="4" height="10" fill="#ff3b5c"/>
+      <text x="50" y="30" font-size="24" font-weight="800" fill="#0a0e27" letter-spacing="-0.5">axon</text>
+    </g>
+
+    <!-- Icon mark only -->
+    <g transform="translate(0, 230)">
+      <polygon points="10,60 35,10 60,60 47,60 35,37 23,60" fill="#0055ff"/>
+      <rect x="31" y="45" width="8" height="15" fill="#ff3b5c"/>
+    </g>
+
+    <!-- Color palette -->
+    <g transform="translate(0, 310)">
+      <text x="0" y="0" font-size="11" fill="#6b5f52">PALETA</text>
+      <rect x="0" y="10" width="40" height="40" fill="#0055ff"/>
+      <text x="0" y="68" font-size="10" fill="#6b5f52">#0055FF</text>
+      <rect x="50" y="10" width="40" height="40" fill="#ff3b5c"/>
+      <text x="50" y="68" font-size="10" fill="#6b5f52">#FF3B5C</text>
+      <rect x="100" y="10" width="40" height="40" fill="#ffffff" stroke="#e8ded1"/>
+      <text x="100" y="68" font-size="10" fill="#6b5f52">#FFFFFF</text>
+      <rect x="150" y="10" width="40" height="40" fill="#0a0e27"/>
+      <text x="150" y="68" font-size="10" fill="#6b5f52">#0A0E27</text>
+    </g>
+  </g>
+
+  <!-- Footer note -->
+  <line x1="60" y1="780" x2="1140" y2="780" stroke="#e8ded1" stroke-width="1"/>
+  <text x="60" y="815" font-size="14" fill="#6b5f52">Každý balíček obsahuje: 3 varianty loga (full / compact / icon), barevnou paletu, SVG i PNG, upravitelné.</text>
+  <text x="60" y="840" font-size="14" fill="#6b5f52">Dodávka 24–48 hodin · od 800 Kč · 2 kola úprav v ceně</text>
+  <text x="60" y="875" font-size="12" fill="#b8a898">© 2026 · design portfolio</text>
+</svg>

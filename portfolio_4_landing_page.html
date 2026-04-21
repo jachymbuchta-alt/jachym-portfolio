@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tempo — chytrá evidence hodin pro freelancery</title>
+<meta name="description" content="Tempo je minimalistická aplikace pro evidenci pracovních hodin, fakturaci a přehled výdělků pro české freelancery."/>
+<style>
+  :root{
+    --bg:#0a0e1a; --panel:#111827; --card:#141c2f;
+    --ink:#e6ecf4; --muted:#8a95a8; --line:#1f2a44;
+    --brand:#7cffb2; --brand-2:#3ce6ff; --accent:#ff7a5c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(10,14,26,.7);border-bottom:1px solid var(--line)}
+  nav .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+  .logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+  .nav-links{display:flex;gap:28px;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .cta{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#06121a;font-weight:700}
+  /* hero */
+  header{padding:88px 0 56px;background:radial-gradient(1000px 500px at 20% -10%,rgba(124,255,178,.12),transparent 60%),radial-gradient(900px 500px at 90% 10%,rgba(60,230,255,.08),transparent 60%)}
+  .eyebrow{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:20px}
+  h1{font-size:clamp(34px,5vw,56px);line-height:1.1;letter-spacing:-0.02em;max-width:860px}
+  h1 span{background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:640px;color:var(--muted);font-size:18px;margin-top:20px}
+  .hero-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn-ghost{padding:10px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand)}
+  /* mock */
+  .mock{margin-top:56px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0e1426,#0a0e1a);padding:20px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+  .mock-head{display:flex;gap:6px;margin-bottom:16px}
+  .mock-head i{width:10px;height:10px;border-radius:50%;display:block}
+  .mock-head i:nth-child(1){background:#ff5f56}
+  .mock-head i:nth-child(2){background:#ffbd2e}
+  .mock-head i:nth-child(3){background:#27c93f}
+  .mock-grid{display:grid;grid-template-columns:220px 1fr;gap:16px}
+  .mock-side{background:#0b1120;border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--muted);font-size:13px}
+  .mock-side h5{color:var(--ink);font-size:13px;margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase}
+  .mock-side .item{padding:8px 10px;border-radius:8px;margin-bottom:4px}
+  .mock-side .item.active{background:rgba(124,255,178,.1);color:var(--brand)}
+  .mock-main{background:#0b1120;border:1px solid var(--line);border-radius:10px;padding:20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .stat{padding:14px;border:1px solid var(--line);border-radius:10px}
+  .stat .v{font-size:22px;font-weight:700}
+  .stat .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .chart{height:140px;background:linear-gradient(180deg,rgba(124,255,178,.15),transparent);border-radius:10px;position:relative;overflow:hidden}
+  .chart svg{position:absolute;inset:0;width:100%;height:100%}
+  /* sections */
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .section-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:12px}
+  .section-title h2{font-size:clamp(26px,3vw,36px);letter-spacing:-0.01em}
+  .section-title p{color:var(--muted);max-width:420px}
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feat{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .2s}
+  .feat:hover{border-color:var(--brand)}
+  .feat .ic{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));margin-bottom:16px;display:grid;place-items:center;color:#06121a;font-weight:800}
+  .feat h3{font-size:18px;margin-bottom:8px}
+  .feat p{color:var(--muted);font-size:15px}
+  /* pricing */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .price{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .price.pop{border-color:var(--brand);position:relative}
+  .price.pop::before{content:"Nejoblíbenější";position:absolute;top:-12px;left:24px;background:var(--brand);color:#06121a;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.5px;text-transform:uppercase}
+  .price h3{font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+  .price .p{font-size:36px;font-weight:800}
+  .price .p span{font-size:14px;color:var(--muted);font-weight:400}
+  .price ul{list-style:none;margin:20px 0;color:var(--muted);font-size:15px}
+  .price li{padding:8px 0;border-bottom:1px solid var(--line)}
+  .price li::before{content:"✓ ";color:var(--brand);font-weight:700}
+  .price li:last-child{border:0}
+  /* faq */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .q{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .q h4{margin-bottom:8px}
+  .q p{color:var(--muted);font-size:15px}
+  /* cta band */
+  .cta-band{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#06121a;padding:56px 0;border-radius:16px;margin:80px auto;text-align:center}
+  .cta-band h2{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+  .cta-band p{opacity:.8;margin-bottom:24px}
+  .cta-band .cta{background:#06121a;color:var(--brand)}
+  footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);text-align:center}
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .features,.pricing,.faq,.mock-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container row">
+    <div class="logo"><span class="logo-dot"></span>Tempo</div>
+    <div class="nav-links">
+      <a href="#features">Funkce</a>
+      <a href="#pricing">Ceník</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="cta" href="#pricing">Začít zdarma</a>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <div class="eyebrow">• Nová verze 2026 · beta</div>
+    <h1>Evidence hodin, která <span>nezdržuje od práce</span>.</h1>
+    <p class="sub">Tempo je minimalistická aplikace pro české freelancery. Spustíš, zastavíš, vyfakturuješ. Žádné zbytečné menu, žádný cloud co zapomene, jedna obrazovka na všechno.</p>
+    <div class="hero-cta">
+      <a class="cta" href="#pricing">Zkusit 14 dní zdarma</a>
+      <a class="btn-ghost" href="#features">Jak to funguje →</a>
+    </div>
+
+    <div class="mock">
+      <div class="mock-head"><i></i><i></i><i></i></div>
+      <div class="mock-grid">
+        <aside class="mock-side">
+          <h5>Projekty</h5>
+          <div class="item active">● Klient A — web</div>
+          <div class="item">○ Klient B — logo</div>
+          <div class="item">○ Překlad CZ→EN</div>
+          <div class="item">○ Vlastní čas</div>
+        </aside>
+        <div class="mock-main">
+          <div class="stats">
+            <div class="stat"><div class="v">18 h 42 m</div><div class="l">tento týden</div></div>
+            <div class="stat"><div class="v">12 400 Kč</div><div class="l">k fakturaci</div></div>
+            <div class="stat"><div class="v">7 dní</div><div class="l">střední doba platby</div></div>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 600 140" preserveAspectRatio="none">
+              <path d="M0,110 C80,80 120,60 180,70 C240,80 280,40 340,50 C400,60 440,20 500,30 C560,40 580,60 600,50 L600,140 L0,140 Z" fill="rgba(124,255,178,.25)" stroke="none"/>
+              <path d="M0,110 C80,80 120,60 180,70 C240,80 280,40 340,50 C400,60 440,20 500,30 C560,40 580,60 600,50" fill="none" stroke="#7cffb2" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <div class="section-title">
+      <h2>Co Tempo umí</h2>
+      <p>Čtyři věci, nic navíc. Protože to navíc tě stejně zdržuje.</p>
+    </div>
+    <div class="features">
+      <div class="feat">
+        <div class="ic">⏱</div>
+        <h3>Stopky jedním klikem</h3>
+        <p>Cmd+Space → "tempo" → Enter. Bez přihlašování, bez loadingu. Na pozadí běží pořád, i offline.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">📊</div>
+        <h3>Přehled tento týden</h3>
+        <p>Kolik jsi udělal hodin, kolik to je peněz, kolik ti dluží jednotliví klienti. Na jedné obrazovce.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">📄</div>
+        <h3>Faktury v PDF</h3>
+        <p>Stiskneš "Fakturovat", Tempo vygeneruje PDF s IČO, DIČ, bankou, QR kódem i položkami. Podle české legislativy.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">🔒</div>
+        <h3>Data jen u tebe</h3>
+        <p>SQLite soubor v tvojí složce. Žádný cloud, žádné předplatné na "synchronizaci". Zálohuj si jak chceš.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">⚡</div>
+        <h3>Rychlejší než Excel</h3>
+        <p>Otevřeš. Zapíšeš. Zavřeš. Zabere 5 vteřin. Další 4 minuty můžeš dělat svou práci.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">🧾</div>
+        <h3>Export do účetnictví</h3>
+        <p>CSV pro Pohodu, ABRU i ruční posílání účetní do e-mailu. Jednou za měsíc, hotovo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <h2>Férový ceník</h2>
+      <p>Beze zkušebních hacků. Platíš jen když ti to reálně pomůže.</p>
+    </div>
+    <div class="pricing">
+      <div class="price">
+        <h3>Free</h3>
+        <div class="p">0 <span>Kč / měsíc</span></div>
+        <ul>
+          <li>2 projekty</li>
+          <li>Stopky + přehled týdne</li>
+          <li>CSV export</li>
+          <li>1 faktura / měsíc</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="display:block;text-align:center">Stáhnout</a>
+      </div>
+      <div class="price pop">
+        <h3>Solo</h3>
+        <div class="p">129 <span>Kč / měsíc</span></div>
+        <ul>
+          <li>Neomezené projekty</li>
+          <li>Faktury bez limitu</li>
+          <li>QR platby, cizí měny</li>
+          <li>Export do účetních SW</li>
+          <li>Podpora e-mailem do 24 h</li>
+        </ul>
+        <a href="#" class="cta" style="display:block;text-align:center">Začít 14 dní zdarma</a>
+      </div>
+      <div class="price">
+        <h3>Studio</h3>
+        <div class="p">349 <span>Kč / měsíc</span></div>
+        <ul>
+          <li>Vše z Solo</li>
+          <li>Až 5 uživatelů</li>
+          <li>Sdílené projekty</li>
+          <li>Týmové výkazy</li>
+          <li>Prioritní podpora</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="display:block;text-align:center">Ozvat se</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2>Časté otázky</h2>
+      <p>Pokud tady tvoje otázka není, napiš nám, odpovíme obvykle do 2 hodin.</p>
+    </div>
+    <div class="faq">
+      <div class="q"><h4>Funguje to offline?</h4><p>Ano, celá aplikace běží lokálně. Internet potřebuješ jen při prvním stažení a pro aktualizace.</p></div>
+      <div class="q"><h4>Co když přestanu platit?</h4><p>Aplikace se přepne do Free režimu, ale všechna historická data zůstanou tobě. Žádné "cloud shut down".</p></div>
+      <div class="q"><h4>Jde fakturovat v eurech?</h4><p>Ano, v Solo a Studio plánech. Automaticky dotáhne kurz ČNB ke dni vystavení.</p></div>
+      <div class="q"><h4>Můžu vystavit fakturu neplátci DPH?</h4><p>Samozřejmě. Tempo zvládá obě varianty a pamatuje si, co který klient potřebuje.</p></div>
+    </div>
+
+    <div class="cta-band">
+      <h2>Přestaň psát hodiny do Excelu.</h2>
+      <p>Tempo stáhneš za 30 vteřin a začneš měřit ještě než dopiješ kafe.</p>
+      <a href="#pricing" class="cta">Stáhnout zdarma</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Tempo · vyrobeno v Brně · © 2026<br/>
+    <small style="opacity:.6">Ukázková stránka — portfolio práce. Není skutečným produktem.</small>
+  </div>
+</footer>
+
+</body>
+</html>

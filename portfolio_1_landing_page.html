@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Palírna Kavárna — Čerstvě pražená káva z Brna</title>
+<meta name="description" content="Malá rodinná pražírna v Brně. Specialitková káva ze single-origin farem. Doručujeme do 48 hodin." />
+<style>
+  :root {
+    --bg: #faf7f2;
+    --ink: #1f1b16;
+    --brand: #8b4513;
+    --brand-dark: #5a2d0c;
+    --muted: #6b5f52;
+    --line: #e8ded1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Georgia", "Cambria", serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 10;
+  }
+  nav .logo { font-weight: 700; font-size: 20px; letter-spacing: 0.5px; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-family: -apple-system, sans-serif; font-size: 15px; }
+  nav ul a { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 100px;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero h1 { font-size: 56px; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+  .hero p.lead { font-size: 20px; color: var(--muted); margin-bottom: 32px; }
+  .btn {
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-family: -apple-system, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--brand-dark); text-decoration: none; }
+  .btn.ghost {
+    background: transparent; color: var(--brand-dark); border: 2px solid var(--brand-dark);
+    padding: 12px 30px;
+  }
+  .hero-img {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #3a2614 0%, #8b4513 70%, #c08a5c 100%);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img::after {
+    content: "☕";
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 180px; opacity: 0.25;
+  }
+
+  /* FEATURES */
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 38px; margin-bottom: 16px; letter-spacing: -0.5px; }
+  .section-lead { font-size: 18px; color: var(--muted); max-width: 600px; margin-bottom: 48px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .feature h3 { font-size: 22px; margin-bottom: 12px; color: var(--brand-dark); }
+  .feature .icon {
+    width: 48px; height: 48px; background: var(--brand); color: #fff;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+  }
+  .feature p { color: var(--muted); }
+
+  /* PRODUCTS */
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .product {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .product:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .product-img {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #5a2d0c, #8b4513);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+  }
+  .product:nth-child(2) .product-img { background: linear-gradient(135deg, #4a3520, #a85c2a); }
+  .product:nth-child(3) .product-img { background: linear-gradient(135deg, #2d1810, #6b3d1a); }
+  .product-body { padding: 24px; }
+  .product h4 { font-size: 20px; margin-bottom: 8px; }
+  .product .origin { color: var(--muted); font-size: 14px; margin-bottom: 16px; font-family: -apple-system, sans-serif; }
+  .product .price { font-size: 22px; color: var(--brand-dark); font-weight: 700; }
+
+  /* CTA */
+  .cta {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    padding: 100px 0;
+    border: none;
+  }
+  .cta h2 { color: #fff; }
+  .cta p { color: #b8a898; margin-bottom: 32px; font-size: 18px; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-family: -apple-system, sans-serif;
+    font-size: 14px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 60px; }
+    .hero h1 { font-size: 38px; }
+    .features, .products { grid-template-columns: 1fr; }
+    nav ul { gap: 16px; }
+    h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">◉ Palírna Kavárna</div>
+    <ul>
+      <li><a href="#o-nas">O nás</a></li>
+      <li><a href="#produkty">Káva</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Čerstvě pražená káva<br>z malé pražírny v Brně.</h1>
+      <p class="lead">Vybíráme single-origin zrna od farmářů, které známe jménem. Pražíme malé dávky týdně a doručujeme do 48 hodin.</p>
+      <a href="#produkty" class="btn">Vybrat kávu</a>
+      &nbsp;&nbsp;
+      <a href="#o-nas" class="btn ghost">Jak pražíme</a>
+    </div>
+    <div class="hero-img"></div>
+  </div>
+</header>
+
+<section id="o-nas">
+  <div class="wrap">
+    <h2>Proč lidi pijou naši kávu</h2>
+    <p class="section-lead">Tři věci, které děláme jinak než supermarket.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">☕</div>
+        <h3>Pražíme malé dávky</h3>
+        <p>Každý týden 60 kg zrn, ne víc. Dostaneš balíček max 14 dní po upražení, ne po 6 měsících skladu.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🌱</div>
+        <h3>Známe farmáře</h3>
+        <p>Spolupracujeme přímo s farmami v Etiopii, Kolumbii a Guatemale. Žádné meziobchody, férová cena.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📦</div>
+        <h3>Doručení za 48 h</h3>
+        <p>Pondělí objednáš, středa piješ. Balíky posíláme denně, Česko i Slovensko.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="produkty">
+  <div class="wrap">
+    <h2>Naše káva</h2>
+    <p class="section-lead">Tři single-origin specialitky, pokaždé z jiné farmy.</p>
+    <div class="products">
+      <div class="product">
+        <div class="product-img">☕</div>
+        <div class="product-body">
+          <h4>Etiopie Yirgacheffe</h4>
+          <div class="origin">250 g · filtr · květiny, bergamot</div>
+          <div class="price">299 Kč</div>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">☕</div>
+        <div class="product-body">
+          <h4>Kolumbie Huila</h4>
+          <div class="origin">250 g · espresso · čokoláda, karamel</div>
+          <div class="price">259 Kč</div>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">☕</div>
+        <div class="product-body">
+          <h4>Guatemala Antigua</h4>
+          <div class="origin">250 g · univerzál · oříšky, med</div>
+          <div class="price">279 Kč</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="kontakt">
+  <div class="wrap">
+    <h2>Vyzkoušej první balíček za 199 Kč</h2>
+    <p>100 g vzorek každé kávy — rozhodni se, která je tvoje.</p>
+    <a href="#" class="btn">Objednat vzorek</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 Palírna Kavárna · Brno · <a href="mailto:ahoj@example.cz">ahoj@example.cz</a> · +420 777 888 999
+  </div>
+</footer>
+
+</body>
+</html>
